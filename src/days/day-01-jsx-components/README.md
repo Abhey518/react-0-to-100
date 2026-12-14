@@ -68,6 +68,10 @@ export default function App() {
 | 6 | `<img ...>`, `<input ...>` not closed; no `alt` | `<img ... alt="..." />`, `<input ... />` | JSX requires every tag to be closed; `alt` describes the image for screen readers |
 | 7 | `for="email"` | `htmlFor="email"` (or nest the input inside the label) | `for` is a reserved word in JavaScript |
 
+Mistake 4 on screen: text outside `{ }` is shown as-is.
+
+![Text vs curly braces](screenshots/Curly_braces_text_vs_javascript.png)
+
 ### Final solution
 
 This version also uses **props**, so each card shows different data.
@@ -127,6 +131,10 @@ function ProfileCard({ name, role, skills }) {
 export default ProfileCard;
 ```
 
+**Output**
+
+![Final output: two profile cards](screenshots/Final_output.png)
+
 ### Written answers
 
 **Q1. Why can't a component return two elements side by side?**
@@ -149,6 +157,8 @@ return jsx("div", { children: [jsx("h2", ...), jsx("p", ...)] });
 
 So the elements must be wrapped in one parent: a `<div>`, or a Fragment `<>...</>` if you don't want an extra element in the HTML.
 
+![Elements side by side vs wrapped in one div](screenshots/Q1_side_by_side_vs_wrapped.png)
+
 **Q2. Why must a component name start with a capital letter?**
 
 The capital letter changes what JSX compiles to:
@@ -159,6 +169,8 @@ The capital letter changes what JSX compiles to:
 ```
 
 With a lowercase name, the browser looks for an HTML tag called `<profilecard>`. That tag doesn't exist, so your component never runs and nothing from it appears.
+
+![Lowercase vs capitalised component name](screenshots/Q2_lowercase_vs_capital_component.png)
 
 ---
 
